@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>じもと理科デザインくん</title>
+<meta name="description" content="小3〜中3の理科の全単元を、自分の地域の素材で考える授業デザインボード。見方・考え方のナビと、単元展開のヒントつき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a15);--ink:light-dark(#16251f,#e8f0ec);--sub:light-dark(#4b5f57,#a8bbb2);--main:light-dark(#1e4b3c,#8fd0b4);--soft:light-dark(#e8f2ed,#13291f);--acc:light-dark(#d9482b,#ff8a6e);--card:light-dark(#ffffff,#112219);--line:light-dark(#cfe0d7,#24423a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:19px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{display:block;width:100%;height:clamp(200px,38vh,380px)}
+.top{background:#1e4b3c;color:#fff}
+.top .sub{font-size:clamp(17px,2.2vw,20px);margin:.5em 0 0;color:#e3f1ea;max-width:60ch}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
+.set label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical}
+.top input,.top textarea{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.top ::placeholder{color:#cfe3d8}
+input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.how{margin:22px 0 0;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.how h2{font-size:20px}.how ol{margin:.5em 0 0;padding-left:1.4em}.how li{margin:.25em 0}.how p{font-size:14px;margin:.6em 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--bg)}
+.sp{flex:1}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.vk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+.vk div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.vk h3{font-size:17px;margin-bottom:4px}.vk ul{margin:0;padding-left:1.2em}
+.alt{background:var(--soft)}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:18px}
+.gh span{color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.ch{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ch h3{flex:1}
+.ar{font-size:13px;color:var(--sub)}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);min-height:44px;cursor:pointer;flex:none}
+.ck input{width:22px;height:22px;accent-color:var(--acc)}
+.f{margin-top:8px}
+.fl{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.fl span{flex:1;font-size:13px;font-weight:700;color:var(--sub)}
+.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v3 span{display:block;font-size:13px;font-weight:700;color:var(--main);margin-bottom:3px}
+.nav{margin-top:10px;padding:10px;border-radius:10px;background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:700;border-radius:12px;padding:2px 10px;color:#fff}
+.c1{background:#1e4b3c}.c2{background:#d9482b}
+.dev{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.dev summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}
+.st{margin-top:10px}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:4px}
+.sh span{flex:1;font-size:13px;color:var(--sub)}
+.hb,.ins{min-height:36px;font-size:14px;padding:0 12px}
+.hint{margin-top:6px;padding:10px 12px;border-radius:8px;border:1px dashed var(--acc);font-size:15px}
+.hint p{margin:0 0 8px}.hint b{display:block;color:var(--acc);font-size:13px}
+.hide{display:none!important}
+.pick{padding-block:16px 20px}
+.pm{margin:0;color:var(--sub)}
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.plist button{border-radius:10px;text-align:start}
+.plist button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{grid-column:1/-1;padding:28px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--sub)}
+.rm{min-height:36px;font-size:14px;flex:none}
+#out{margin-top:8px}
+.note{font-size:13px;color:var(--sub)}
+footer{font-size:13px;color:var(--sub)}
+@media(max-width:520px){.v3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg class="hero" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夕暮れの里山。山なみ、川、田んぼ、家々、空に星と月">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18374a"/><stop offset=".75" stop-color="#e59a6b"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3e0"/><stop offset="1" stop-color="#4f97ad"/></linearGradient>
+</defs>
+<rect width="1200" height="380" fill="url(#sky)"/>
+<g fill="#fff" id="stars"></g>
+<circle cx="980" cy="70" r="26" fill="#fbf1cf"/><circle cx="992" cy="62" r="24" fill="#24445a"/>
+<path d="M0 230 L140 140 L260 205 L420 110 L560 200 L700 130 L860 210 L1010 120 L1200 200 V380 H0Z" fill="#5a7f86" opacity=".55"/>
+<path d="M0 255 L180 175 L330 240 L520 165 L690 245 L880 170 L1060 240 L1200 205 V380 H0Z" fill="#2f5d4c"/>
+<path d="M520 165 L690 245 L560 245Z" fill="#244a3c"/>
+<rect y="262" width="1200" height="118" fill="#3f7a4f"/>
+<g stroke="#5c9a62" stroke-width="3">
+<path d="M0 290 H520"/><path d="M0 315 H560"/><path d="M0 342 H600"/><path d="M0 368 H640"/>
+<path d="M800 290 H1200"/><path d="M760 318 H1200"/><path d="M730 346 H1200"/>
+</g>
+<path d="M600 262 C640 300 560 330 640 380 L760 380 C680 330 760 300 700 262Z" fill="url(#riv)"/>
+<g fill="#f4ead8"><rect x="860" y="236" width="44" height="30"/><rect x="930" y="242" width="36" height="24"/><rect x="230" y="240" width="40" height="26"/></g>
+<g fill="#7a3b2c"><path d="M852 238 L882 214 L912 238Z"/><path d="M924 244 L948 224 L972 244Z"/><path d="M224 242 L250 220 L276 242Z"/></g>
+<g fill="#ffd77a"><rect x="874" y="246" width="9" height="9"/><rect x="942" y="250" width="8" height="8"/><rect x="244" y="248" width="8" height="8"/></g>
+<g fill="#1f4636"><circle cx="420" cy="252" r="20"/><circle cx="446" cy="258" r="15"/><circle cx="1080" cy="250" r="22"/></g>
+</svg>
+
+<header class="band top">
+<div class="in">
+<h1>じもと理科デザインくん</h1>
+<p class="sub">小3〜中3の理科、全単元。あなたの地域の素材で、単元をデザインするボードです。</p>
+<div class="set">
+<div><label for="region">地域の名前</label><input type="text" id="region" placeholder="例：みどり町"></div>
+<div><label for="mats">地域の素材（、で区切る）</label><input type="text" id="mats" placeholder="例：みどり川、田んぼ、酒蔵、里山、星空"></div>
+<div><label for="aim">目指す子どもの姿</label><input type="text" id="aim" placeholder="例：地域の「なぜ？」を、自分で確かめられる子"></div>
+</div>
+<div class="how">
+<h2>使い方</h2>
+<ol>
+<li>上の欄に、地域の名前と素材（川・特産品・祭り・工場など）を書きます。ヒントがその地域向けになります</li>
+<li>すぐ下の学年ボタン（3年〜9年）を押すと、単元の一覧が出ます。使う単元を押すと、ボードにカードが追加されます（もう一度押すと外れます）</li>
+<li>カードの文はたたき台です。自由に書き換えてください。迷ったら「ヒント」、気に入ったら「下書きに入れる」</li>
+<li>「単元展開を考える」を開くと、①出会い〜⑥発信の6つの段階で授業の流れを書けます</li>
+<li>「ボードをコピー」で、ボードの単元をまとめて文章にし、指導案やメモに貼り付けます</li>
+</ol>
+<p>書いた内容は、この端末のブラウザにだけ保存されます。どこにも送られません。残したい内容はコピーして保存してください。</p>
+</div>
+</div>
+</header>
+
+<div class="bar">
+<div class="in" id="gbtn">
+<button data-g="3" aria-pressed="false">3年</button><button data-g="4" aria-pressed="false">4年</button><button data-g="5" aria-pressed="false">5年</button><button data-g="6" aria-pressed="false">6年</button><button data-g="7" aria-pressed="false">7年</button><button data-g="8" aria-pressed="false">8年</button><button data-g="9" aria-pressed="false">9年</button>
+<span class="sp"></span>
+<button class="go" id="copy">ボードをコピー</button>
+</div>
+<div class="in"><textarea id="out" class="hide" rows="6" aria-label="コピー用の文章"></textarea></div>
+</div>
+
+<section class="band pick"><div class="in">
+<p id="pmsg" class="pm">学年ボタンを押すと、その学年の単元が出ます。使う単元を押すと、下のボードに追加されます。</p>
+<div id="plist" class="plist"></div>
+</div></section>
+
+<section class="band alt" id="key">
+<div class="in">
+<h2>見方・考え方ナビ</h2>
+<p>各カードには、その単元で特に働かせたい「見方」と「考え方」を付けています。先生の問いかけに使ってください。</p>
+<div class="vk">
+<div><h3>見方（どの視点で見るか）</h3><ul><li><b>量的・関係的</b>：エネルギー（電気・光・音・力）</li><li><b>質的・実体的</b>：粒子（物の性質・変化）</li><li><b>多様性と共通性</b>：生命（生き物・体）</li><li><b>時間的・空間的</b>：地球（大地・天気・天体）</li><li><b>組み合わせる</b>：科学技術・自然と人間</li></ul></div>
+<div><h3>考え方（どう考えるか）</h3><ul><li><b>比較</b>（3年の中心）：くらべて違いを見つける</li><li><b>関係付け</b>（4年の中心）：変化と、そのきっかけを結びつける</li><li><b>条件制御</b>（5年の中心）：変える条件を1つにし、ほかは同じにして測る</li><li><b>多面的に考える</b>（6年の中心）：いくつかの結果や方法から確かめる</li><li>7〜9年は、4つすべてを使って探究する</li></ul></div>
+</div>
+</div>
+</section>
+
+<main class="band" id="board"><div class="in"><div class="gh"><h2>わたしの単元ボード</h2><span id="cnt"></span></div><div class="grid" id="main"></div></div></main>
+
+<footer class="band"><div class="in">単元名は学習指導要領（小学校・中学校 理科）の内容の名前です。教科書の単元名とは違うことがあります。<br>© 2026 理科室にいるけど</div></footer>
+
+<script>
+{
+const VW={e:{n:'量的・関係的',q:'どれくらい変わる？ 何と関係している？'},p:{n:'質的・実体的',q:'何でできている？ 目に見えない粒で考えると？'},l:{n:'多様性と共通性',q:'どこが違って、どこが同じ？'},c:{n:'時間的・空間的',q:'時間がたつと？ 場所が変わると？'},x:{n:'見方を組み合わせる',q:'量・粒・つながり・時間や場所、いくつかの見方で見ると？'}};
+const AR={e:'エネルギー',p:'粒子',l:'生命',c:'地球',x:'総合'};
+const TH={hikaku:{n:'比較',q:'AとBをくらべると、何が違う？'},kankei:{n:'関係付け',q:'何と何が関係している？ 変化のきっかけは？'},joken:{n:'条件制御',q:'何を変えて、何を同じにすれば確かめられる？'},tamen:{n:'多面的に考える',q:'ほかの結果や方法からも、同じことが言える？'}};
+const EX={e:'地域の水車・風車・発電所、祭りの太鼓や鐘の音、橋や道具など力の働く場所',p:'特産品の加工（塩・しょうゆ・酒・油・和紙など）、温泉や湧き水、地域の金属製品',l:'田畑の作物、川や海の生き物、地域の特産の植物、学校のまわりの林',c:'地域の川原・がけ・地層、山や海の地形、ふだん見上げる空や星空',x:'地域の産業・ごみ処理・エネルギー・防災の取り組み'};
+const G={3:'小3',4:'小4',5:'小5',6:'小6',7:'中1',8:'中2',9:'中3'};
+const D={
+3:[['物と重さ','p','形を変えると、重さは変わる？','物の形|物の種類・量|重さ（はかり）','地域の特産品（粘土・野菜など）の重さくらべ'],
+['風とゴムの力の働き','e','風やゴムの力を強くすると、車はどこまで進む？','風の強さ・ゴムをのばす長さ|車・走らせる場所|進んだきょり','地域の風の強い場所、こいのぼり・風車'],
+['光と音の性質','e','鏡で集めた日光は、どれくらいあたたかい？','鏡の枚数|日光の当て方・時間|温度・明るさ','地域の祭りの太鼓・鐘の音、日当たりのよい場所'],
+['磁石の性質','e','磁石につくのは、どんな物？','物の種類|磁石・近づけ方|つく・つかない','家や学校の金物、川原や砂浜の砂鉄'],
+['電気の通り道','e','電気を通すのは、どんな物？','つなぐ物|電池・豆電球|明かりがつくか','地域の工場の製品、身の回りの金属'],
+['身の回りの生物','l','生き物によって、すがたやすみかはどう違う？','','学校のまわりの草地・田畑・川の生き物'],
+['太陽と地面の様子','c','かげの向きは、時間とともにどう変わる？','時刻|観察場所・目印|かげの向き・長さ、地面の温度','校庭や地域の建物・木のかげ']],
+4:[['空気と水の性質','p','とじこめた空気と水、おすとどうなる？','おすもの（空気・水）|容器・おす力|体積・手ごたえ','地域の井戸ポンプ、水鉄砲あそび'],
+['金属，水，空気と温度','p','温めると、物の体積はどう変わる？','温度|物の量・容器|体積の変化','地域の温泉、鉄橋のつなぎめ'],
+['電流の働き','e','モーターを速く回すには、電池をどうつなぐ？','電池の数・つなぎ方|モーター・導線|回る速さ・電流','地域の工場の機械、扇風機'],
+['人の体のつくりと運動','l','体が動くとき、骨と筋肉はどう働いている？','','地域のスポーツ・農作業・伝統芸能の動き'],
+['季節と生物','l','季節によって、生き物のようすはどう変わる？','季節（観察する月）|観察する場所・生き物|成長・数・気温','学校の木、田畑、地域の祭りの季節'],
+['雨水の行方と地面の様子','c','雨水は、どこへ流れていく？','地面の種類（土・砂・じゃり）|水の量|しみこむ速さ','校庭の水たまり、地域の用水路・川'],
+['天気の様子','c','晴れの日と雨の日で、気温の変わり方はどう違う？','天気|測る場所・高さ|気温（1日の変化）','地域の天気のことわざ、洗濯物の乾き方'],
+['月と星','c','月や星は、時間がたつとどう動く？','時刻|観察場所・目印|位置','地域の山や建物を目印にした月・星の観察']],
+5:[['物の溶け方','p','水に溶けた物は、どこへ行った？','水の量・温度|溶かす物|溶ける量・重さ','地域の塩づくり・砂糖・特産品の加工'],
+['振り子の運動','e','振り子が1往復する時間は、何で決まる？','振り子の長さ（またはおもりの重さ・振れ幅）|ほかの2つ|1往復の時間','地域のお寺の鐘、公園のぶらんこ'],
+['電流がつくる磁力','e','電磁石を強くするには？','電流の大きさ・コイルの巻き数|導線の長さ・鉄心|引きつける数','地域の工場・リサイクル施設のクレーン'],
+['植物の発芽，成長，結実','l','種子が発芽するのに必要なものは？','水・空気・温度・日光・肥料のうち1つ|ほかの条件|発芽・成長のようす','地域の田んぼ・畑・特産の作物'],
+['動物の誕生','l','メダカの卵は、中でどう変わっていく？','','地域の川や田んぼのメダカ・魚'],
+['流れる水の働きと土地の変化','c','川の曲がった所では、外側と内側で何が違う？','水の量・かたむき|土・みぞの形|けずられ方・積もり方','地域の川・河原の石、過去の水害の記録'],
+['天気の変化','c','天気は、どちらからどちらへ変わっていく？','','地域の天気のことわざ、雲の定点写真']],
+6:[['燃焼の仕組み','p','物が燃え続けるには、何が必要？','空気の入れかわり|燃やす物・びんの大きさ|燃え方・気体の割合','地域のかまど・炭焼き・たき火'],
+['水溶液の性質','p','見た目が同じ水溶液を、どう見分ける？','水溶液の種類|量・調べ方|リトマス紙の色・蒸発後のようす','地域の温泉・湧き水・特産品（酢・しょうゆ）'],
+['てこの規則性','e','小さな力で重い物を持ち上げるには？','支点からのきょり|おもりの重さ|つり合うか・手ごたえ','地域の道具（くわ・はさみ・昔の農具）'],
+['電気の利用','e','発電した電気を、むだなく使うには？','明かり（豆電球・LED）|ためた電気の量|点いている時間','地域の発電所・太陽光パネル・街灯'],
+['人の体のつくりと働き','l','食べた物は、体の中でどう変わる？','だ液の有無|でんぷんの量・温度|ヨウ素液の色','地域の食べ物・給食の献立'],
+['植物の養分と水の通り道','l','根から吸った水は、どこを通ってどこへ行く？','日光の当て方（葉のでんぷん）|植物・時間|ヨウ素液の色・水の減り方','地域の作物・学校の木'],
+['生物と環境','l','地域の生き物は、食べる・食べられるでどうつながっている？','','地域の田畑・川・海・林の生き物'],
+['土地のつくりと変化','c','地層は、どうやってできた？','流す土の粒の大きさ|水の量|積もり方','地域のがけ・地層・ボーリング資料'],
+['月と太陽','c','月の形が日によって変わるのはなぜ？','ライト（太陽）と月ボールの位置|ボールの大きさ・見る位置|見える形','地域の夕方の空、街明かりの少ない場所']],
+7:[['身近な物理現象','e','光・音・力の決まりで、身の回りのふしぎを説明できる？','入射角・弦の長さ・押す面積など|ほかの条件|屈折角・振動数・へこみ','地域の灯台・祭りの音・道具'],
+['身の回りの物質','p','見た目が似た白い粉を、どう見分ける？','調べ方（加熱・水に溶かす）|量・温度|変化のようす・密度','地域の特産品（塩・砂糖・石灰など）'],
+['いろいろな生物とその共通点','l','地域の生き物を、どんな特徴で分けられる？','','地域の植物・動物の観察と分類'],
+['大地の成り立ちと変化','c','この土地は、どうやってできたのか？','','地域の岩石・地層・火山・地震の記録']],
+8:[['電流とその利用','e','電流・電圧・抵抗には、どんな関係がある？','電圧・抵抗|ほかの条件|電流・発熱量','地域の発電、家の電化製品の消費電力'],
+['化学変化と原子・分子','p','物が変化するとき、全体の質量はどうなる？','加熱の有無・物質の量|容器・条件|質量','地域の金属加工、鉄のさび、ふくらむお菓子'],
+['生物の体のつくりと働き','l','植物や動物は、生きるために体の中で何をしている？','光の有無（光合成）|植物の量・時間|二酸化炭素・でんぷん','地域の作物・家畜・水産物'],
+['気象とその変化','c','雲や雨は、どんな条件でできる？','温度・湿度|空気の量・容器|雲のでき方・露点','地域の霧・季節風・雪、天気のことわざ']],
+9:[['運動とエネルギー','e','物の運動の速さは、何で決まる？','斜面の角度・高さ|台車・距離|速さ・移動距離','地域の坂道・すべり台・水力'],
+['化学変化とイオン','p','電池は、どうやって電気をつくる？','金属の組み合わせ・水溶液|濃度・面積|電圧','地域の果物で電池、温泉の成分'],
+['生命の連続性','l','親の特徴は、どのように子に伝わる？','','地域の農作物の品種、特産品の品種改良'],
+['地球と宇宙','c','季節や時刻で、星や月の見え方が変わるのはなぜ？','観察時刻・地球モデルの位置|観察場所|星の位置・月や金星の形','地域の夜空の定点観察'],
+['科学技術と人間','x','地域の暮らしを支える技術は、どんなエネルギー変換をしている？','発電方法|つなぐ物|電力・変換効率','地域の発電・水道・交通・産業'],
+['自然と人間','x','地域の自然と人の暮らしを、どう両立させる？','調査する場所|面積・時間|生き物・漂着物・水質','地域の川・海・森の環境調査、防災']]};
+const thOf=(g,a)=>g==3?'hikaku':g==4?'kankei':g==5?'joken':g==6?'tamen':({e:'joken',p:'joken',l:'hikaku',c:'kankei',x:'tamen'})[a];
+const U=[];for(const g in D)D[g].forEach(([n,a,q,c,x],i)=>{const [v,s,m]=c?c.split('|'):['','',''];U.push({id:`u${g}-${i}`,g:+g,n,a,q,v,s,m,mat:x,th:thOf(g,a)})});
+const P=[['p0','① 出会い','事象との出会い。驚きやズレを生む'],['p1','② 問い','子どもの疑問から、単元の問いをつくる'],['p2','③ 予想','根拠のある予想・仮説を立てる'],['p3','④ 計画・実験','確かめ方を考え、観察・実験する'],['p4','⑤ 考察','結果から言えることを、根拠をもって説明する'],['p5','⑥ 発信','学んだことを人に伝え、新しい問いを見つける']];
+const K='jimoto-rika-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dflt=(u,k)=>k==='mk'?`見方：${VW[u.a].q}\n考え方：${TH[u.th].q}`:(u[k]??'');
+const val=(u,k)=>st[u.id+'-'+k]??dflt(u,k);
+const R=()=>(st.region||'').trim()||'この地域';
+const M=u=>{const m=(st.mats||'').split(/[、,，\s]+/).filter(Boolean);return m.length?m.join('、'):val(u,'mat')};
+const M1=u=>{const m=(st.mats||'').split(/[、,，\s]+/).filter(Boolean);return m[0]||'身近な自然や産業'};
+const hint=(u,k)=>{const w=VW[u.a],h=TH[u.th],r=R(),obs=!val(u,'v').trim();return{
+goal:`${r}の${M1(u)}を題材に、「${u.n}」で分かったことを使って説明する。相手は${r}の人・家の人・下級生など、本物の相手にする。`,
+q:`${r}で見られる事実から「なぜ？」が生まれる問いにする。見方「${w.n}」で：${w.q}　例：「${val(u,'q')}」を${r}の場面に置きかえる。`,
+mat:`${r}の素材（${M(u)}）から、「${u.n}」につながるものを選ぶ。この領域（${AR[u.a]}）で使いやすい例：${EX[u.a]}。`,
+p0:`${r}の${M1(u)}の写真・実物・体験から入る。「あれ？」「なぜ？」とズレが生まれる出会いにする。`,
+p1:`ゴールの問い「${val(u,'q')}」につなげる。出てきた疑問を、見方「${w.n}」の問いかけ（${w.q}）で仲間分けする。`,
+p2:`「〜だから、〜になると思う」と根拠つきで書かせる。生活経験や${r}で見たことを根拠にしてよい。考え方「${h.n}」：${h.q}`,
+p3:obs?`観察が中心の単元。くらべる観点（形・数・場所・時期など）を先に決め、記録の仕方をそろえる。${r}での観察と、教科書・資料を組み合わせる。`:`変える：${val(u,'v')}／同じにする：${val(u,'s')}／測る：${val(u,'m')}。計画は子どもに立てさせ、先生は条件のもれだけ確かめる。`,
+p4:`結果（事実）と考察（解釈）を分けて書かせる。S（十分満足）の姿：複数の結果を根拠に、${r}の場面に当てはめて説明できる。`,
+p5:`${r}の人・家の人・下級生に伝える場をつくる。最後に「新しく生まれた問い」を書かせ、次の単元へつなぐ。`}[k]};
+const hb=(u,k)=>`<button type="button" class="hb" data-u="${u.id}" data-k="${k}" aria-expanded="false">ヒント</button>`;
+const ta=(u,k,r,ph)=>`<textarea id="${u.id}-${k}" rows="${r}"${ph?` placeholder="${esc(ph)}"`:''}>${esc(val(u,k))}</textarea>`;
+const hbox=(u,k)=>`<div class="hint hide" id="h-${u.id}-${k}"></div>`;
+const fld=(u,k,l,r,ph)=>`<div class="f"><div class="fl"><span>${l}</span>${hb(u,k)}</div>${ta(u,k,r,ph)}${hbox(u,k)}</div>`;
+const card=u=>`<article class="card" data-g="${u.g}" id="c-${u.id}">
+<div class="ch"><h3>${u.n}</h3><button type="button" class="rm" data-rm="${u.id}">はずす</button></div>
+<div class="ar">${G[u.g]}・${AR[u.a]}</div>
+${fld(u,'goal','ゴール（子どもに渡す挑戦）',2,'「ヒント」を押すと案が出ます')}
+${fld(u,'q','問いの例',2)}
+<div class="nav"><div class="chips"><span class="c1">見方：${VW[u.a].n}</span><span class="c2">考え方：${TH[u.th].n}</span></div>
+<div class="f"><div class="fl"><span>先生の問いかけ（見方・考え方を働かせる）</span></div>${ta(u,'mk',3)}</div></div>
+${fld(u,'mat','地域の素材',2)}
+<div class="f"><div class="fl"><span>条件制御（実験する場合：変える・同じにする・測る）</span></div></div>
+<div class="v3">${[['v','変える'],['s','同じにする'],['m','測る']].map(([k,l])=>`<div><span>${l}</span>${ta(u,k,3,'観察中心なら空欄でよい')}</div>`).join('')}</div>
+<details class="dev"><summary>単元展開を考える</summary>${P.map(([k,l,d])=>`<div class="st"><div class="sh"><b>${l}</b><span>${d}</span>${hb(u,k)}</div>${ta(u,k,2,'ここに授業の流れを書く')}${hbox(u,k)}</div>`).join('')}</details>
+</article>`;
+if(!Array.isArray(st.sel))st.sel=[];
+const main=document.getElementById('main');
+const board=()=>{const op=[...main.querySelectorAll('details[open]')].map(d=>d.closest('.card').id);const list=U.filter(u=>st.sel.includes(u.id));
+main.innerHTML=list.length?list.map(card).join(''):'<p class="empty">まだ単元がありません。上の学年ボタンから単元を選んでください。</p>';
+op.forEach(id=>{const c=document.getElementById(id);if(c)c.querySelector('details').open=true});
+document.getElementById('cnt').textContent=list.length?`${list.length}単元`:''};
+let cg='';
+const plist=()=>{const pl=document.getElementById('plist');if(!cg){pl.innerHTML='';return}
+pl.innerHTML=U.filter(u=>u.g==cg).map(u=>`<button type="button" data-add="${u.id}" aria-pressed="${st.sel.includes(u.id)}">${u.n}</button>`).join('');
+document.getElementById('pmsg').textContent=`${cg}年（${G[cg]}）の単元。考え方の中心：${cg<7?TH[thOf(+cg)].n:'4つすべて'}。押すとボードに追加、もう一度押すと外れます。`};
+const toggle=id=>{st.sel=st.sel.includes(id)?st.sel.filter(x=>x!==id):[...st.sel,id];save();board();plist();
+const c=document.getElementById('c-'+id);if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+document.getElementById('plist').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)toggle(b.dataset.add)});
+board();
+for(const id of ['region','mats','aim'])document.getElementById(id).value=st[id]||'';
+document.addEventListener('input',e=>{const t=e.target;if(!t.id||t.id==='out')return;st[t.id]=t.value;save()});
+document.getElementById('main').addEventListener('click',e=>{
+const rm=e.target.closest('[data-rm]');if(rm){st.sel=st.sel.filter(x=>x!==rm.dataset.rm);save();board();plist();return}
+const b=e.target.closest('.hb');
+if(b){const u=U.find(x=>x.id===b.dataset.u),k=b.dataset.k,box=document.getElementById(`h-${u.id}-${k}`),open=box.classList.contains('hide');
+if(open)box.innerHTML=`<p><b>ヒント（たたき台）</b>${esc(hint(u,k))}</p><button type="button" class="ins" data-u="${u.id}" data-k="${k}">下書きに入れる</button>`;
+box.classList.toggle('hide',!open);b.setAttribute('aria-expanded',open);return}
+const ins=e.target.closest('.ins');
+if(ins){const u=U.find(x=>x.id===ins.dataset.u),k=ins.dataset.k,t=document.getElementById(`${u.id}-${k}`),h=hint(u,k);
+t.value=t.value.trim()?t.value.trim()+'\n'+h:h;st[t.id]=t.value;save();ins.textContent='入れました';t.focus()}});
+const gb=[...document.querySelectorAll('#gbtn button[data-g]')];
+for(const b of gb)b.addEventListener('click',()=>{cg=cg===b.dataset.g?'':b.dataset.g;gb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===cg));
+if(!cg)document.getElementById('pmsg').textContent='学年ボタンを押すと、その学年の単元が出ます。使う単元を押すと、下のボードに追加されます。';plist()});
+document.getElementById('copy').addEventListener('click',async()=>{
+const list=U.filter(u=>st.sel.includes(u.id));const btn0=document.getElementById('copy');if(!list.length){btn0.textContent='先に単元を選んでください';setTimeout(()=>btn0.textContent='ボードをコピー',2500);return}
+const head=[st.region&&'【地域】'+st.region,st.mats&&'【地域の素材】'+st.mats,st.aim&&'【目指す子どもの姿】'+st.aim].filter(Boolean);
+const txt=head.concat(list.map(u=>{const dev=P.map(([k,l])=>val(u,k).trim()&&`${l}：${val(u,k).trim()}`).filter(Boolean);const c=val(u,'v').trim()?`\n条件制御：変える＝${val(u,'v')}／同じにする＝${val(u,'s')}／測る＝${val(u,'m')}`:'';
+return `■${u.g}年（${G[u.g]}）${u.n}\nゴール：${val(u,'goal')}\n問い：${val(u,'q')}\n見方：${VW[u.a].n}／考え方：${TH[u.th].n}\n問いかけ：${val(u,'mk').replace(/\n/g,'　')}\n地域の素材：${val(u,'mat')}${c}`+(dev.length?'\n【単元展開】\n'+dev.join('\n'):'')})).join('\n\n');
+const out=document.getElementById('out'),btn=document.getElementById('copy');
+try{await navigator.clipboard.writeText(txt);btn.textContent='コピーしました';out.classList.add('hide')}
+catch(e){out.value=txt;out.classList.remove('hide');out.select();btn.textContent='下の文を選んでコピー'}
+setTimeout(()=>btn.textContent='ボードをコピー',2500)});
+const sg=document.getElementById('stars');let s='';for(let i=0;i<50;i++){s+=`<circle cx="${(i*173)%1200}" cy="${(i*61)%130+6}" r="${i%6?1:1.7}" opacity="${.35+(i%4)*.15}"/>`}sg.innerHTML=s;
+}
+</script>
+</body>
+</html>
