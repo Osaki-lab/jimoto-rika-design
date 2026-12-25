@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a15);--ink:light-dark(#16251f,#e8f0ec);--sub:light-dark(#4b5f57,#a8bbb2);--main:light-dark(#1e4b3c,#8fd0b4);--soft:light-dark(#e8f2ed,#13291f);--acc:light-dark(#d9482b,#ff8a6e);--card:light-dark(#ffffff,#112219);--line:light-dark(#cfe0d7,#24423a)}
+:root{--bg:#ffffff;--ink:#16251f;--sub:#4b5f57;--main:#1e4b3c;--soft:#e8f2ed;--acc:#d9482b;--card:#ffffff;--line:#cfe0d7}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a15);--ink:light-dark(#16251f,#e8f0ec);--sub:light-dark(#4b5f57,#a8bbb2);--main:light-dark(#1e4b3c,#8fd0b4);--soft:light-dark(#e8f2ed,#13291f);--acc:light-dark(#d9482b,#ff8a6e);--card:light-dark(#ffffff,#112219);--line:light-dark(#cfe0d7,#24423a)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
@@ -23,7 +24,7 @@ h3{font-size:19px}
 .top .sub{font-size:clamp(17px,2.2vw,20px);margin:.5em 0 0;color:#e3f1ea;max-width:60ch}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
 .set label{display:block;font-weight:700;margin-bottom:6px}
-input[type=text],textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=text],textarea{width:100%;font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 textarea{resize:vertical}
 .top input,.top textarea{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
 .top ::placeholder{color:#cfe3d8}
@@ -185,7 +186,7 @@ const D={
 5:[['物の溶け方','p','水に溶けた物は、どこへ行った？','水の量・温度|溶かす物|溶ける量・重さ','地域の塩づくり・砂糖・特産品の加工'],
 ['振り子の運動','e','振り子が1往復する時間は、何で決まる？','振り子の長さ（またはおもりの重さ・振れ幅）|ほかの2つ|1往復の時間','地域のお寺の鐘、公園のぶらんこ'],
 ['電流がつくる磁力','e','電磁石を強くするには？','電流の大きさ・コイルの巻き数|導線の長さ・鉄心|引きつける数','地域の工場・リサイクル施設のクレーン'],
-['植物の発芽，成長，結実','l','種子が発芽するのに必要なものは？','水・空気・温度・日光・肥料のうち1つ|ほかの条件|発芽・成長のようす','地域の田んぼ・畑・特産の作物'],
+['植物の発芽，成長，結実','l','種子が発芽するのに必要なものは？','水・空気・適当な温度のうち1つ（日光・肥料は成長の条件なので、分けて調べる）|ほかの条件|発芽するかどうか','地域の田んぼ・畑・特産の作物'],
 ['動物の誕生','l','メダカの卵は、中でどう変わっていく？','','地域の川や田んぼのメダカ・魚'],
 ['流れる水の働きと土地の変化','c','川の曲がった所では、外側と内側で何が違う？','水の量・かたむき|土・みぞの形|けずられ方・積もり方','地域の川・河原の石、過去の水害の記録'],
 ['天気の変化','c','天気は、どちらからどちらへ変わっていく？','','地域の天気のことわざ、雲の定点写真']],
